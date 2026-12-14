@@ -1,0 +1,37 @@
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Phone, Menu, X, Home as HomeIcon } from 'lucide-react';
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="navbar">
+      <div className="container nav-inner">
+        <Link to="/" className="logo" onClick={close}>
+          <HomeIcon size={28} />
+          <span>YOUR <b>REALTY</b></span>
+        </Link>
+
+        <nav className={`nav-links ${open ? 'open' : ''}`}>
+          <NavLink to="/" end onClick={close}>Home</NavLink>
+          <NavLink to="/properties" onClick={close}>Properties</NavLink>
+          <NavLink to="/about" onClick={close}>About Us</NavLink>
+          <NavLink to="/contact" onClick={close}>Contact</NavLink>
+          <Link to="/contact" className="btn btn-gold nav-cta-mobile" onClick={close}>
+            <Phone size={16} /> Enquire Now
+          </Link>
+        </nav>
+
+        <Link to="/contact" className="btn btn-gold nav-cta">
+          <Phone size={16} /> Enquire Now
+        </Link>
+
+        <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
+    </header>
+  );
+}
