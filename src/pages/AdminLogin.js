@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { api } from '../api';
-
 export default function AdminLogin() {
   const nav = useNavigate();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -23,7 +21,6 @@ export default function AdminLogin() {
       setBusy(false);
     }
   };
-
   return (
     <div className="login-page">
       <form className="login-box" onSubmit={submit}>

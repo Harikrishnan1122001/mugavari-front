@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MapPin, Phone, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, media, inr } from '../api';
-
 const overlayStyle = {
   position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(0,0,0,.92)',
   display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '64px 12px',
@@ -22,19 +21,15 @@ const counterStyle = {
   position: 'absolute', top: 24, left: '50%', transform: 'translateX(-50%)',
   color: '#fff', fontSize: 14,
 };
-
 export default function PropertyDetail() {
   const { id } = useParams();
   const [p, setP] = useState(null);
   const [active, setActive] = useState(0);
   const [error, setError] = useState('');
-  const [zoom, setZoom] = useState(false); // full screen photo
-
+  const [zoom, setZoom] = useState(false);
   const count = p ? p.images.length : 0;
   const prev = () => setActive((i) => (i - 1 + count) % count);
   const next = () => setActive((i) => (i + 1) % count);
-
-  // Esc closes, arrow keys move between photos, and the page stops scrolling behind the photo
   useEffect(() => {
     if (!zoom) return undefined;
     const onKey = (e) => {
@@ -49,19 +44,15 @@ export default function PropertyDetail() {
       document.body.style.overflow = '';
     };
   }, [zoom, count]);
-
   useEffect(() => {
     api.get(id).then((d) => { setP(d); setActive(0); }).catch((e) => setError(e.message));
   }, [id]);
-
   if (error) return <div className="container section page-top center"><p>{error}</p></div>;
   if (!p) return <div className="container section page-top center muted">Loading...</div>;
-
   return (
     <section className="section page-top">
       <div className="container">
         <Link to="/properties" className="back"><ArrowLeft size={16} /> Back to properties</Link>
-
         <div className="detail-grid">
           <div>
             <div className="gallery-main">
@@ -91,7 +82,6 @@ export default function PropertyDetail() {
               </div>
             )}
           </div>
-
           <div className="detail-info">
             <span className="tag static">{p.propertyType}</span>
             <h1>{p.title}</h1>
@@ -104,12 +94,10 @@ export default function PropertyDetail() {
             )}
           </div>
         </div>
-
         <div className="detail-desc">
           <h3>Description</h3>
           <p style={{ whiteSpace: 'pre-line' }}>{p.description}</p>
         </div>
-
         {p.videos.length > 0 && (
           <div className="detail-desc">
             <h3>Videos</h3>
@@ -121,13 +109,11 @@ export default function PropertyDetail() {
           </div>
         )}
       </div>
-
       {zoom && (
         <div style={overlayStyle} onClick={() => setZoom(false)}>
           <button type="button" style={closeStyle} onClick={() => setZoom(false)} aria-label="Close">
             <X size={24} />
           </button>
-
           {count > 1 && (
             <>
               <span style={counterStyle}>{active + 1} / {count}</span>
@@ -149,7 +135,6 @@ export default function PropertyDetail() {
               </button>
             </>
           )}
-
           <img
             src={media(p.images[active])}
             alt={p.title}

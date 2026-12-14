@@ -2,18 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ImagePlus, Video, X } from 'lucide-react';
 import { api, media, uploadMedia } from '../api';
-
 const MAX_WORDS = 1000;
 const MAX_IMAGES = 10;
 const MAX_VIDEOS = 3;
-
 const countWords = (s) => s.trim().split(/\s+/).filter(Boolean).length;
-
 export default function AdminPropertyForm() {
   const { id } = useParams();
   const editing = Boolean(id);
   const nav = useNavigate();
-
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -29,7 +25,6 @@ export default function AdminPropertyForm() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
-
   useEffect(() => {
     if (!editing) return;
     api.get(id).then((p) => {
@@ -45,16 +40,12 @@ export default function AdminPropertyForm() {
       setKeepVideos(p.videos);
     }).catch((e) => setError(e.message));
   }, [id, editing]);
-
   const words = useMemo(() => countWords(form.description), [form.description]);
   const imageTotal = keepImages.length + newImages.length;
   const videoTotal = keepVideos.length + newVideos.length;
-
   const previews = useMemo(() => newImages.map((f) => URL.createObjectURL(f)), [newImages]);
   useEffect(() => () => previews.forEach(URL.revokeObjectURL), [previews]);
-
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-
   const addImages = (e) => {
     const files = Array.from(e.target.files);
     e.target.value = '';
@@ -65,7 +56,6 @@ export default function AdminPropertyForm() {
     setError('');
     setNewImages((prev) => [...prev, ...files]);
   };
-
   const addVideos = (e) => {
     const files = Array.from(e.target.files);
     e.target.value = '';
@@ -76,18 +66,14 @@ export default function AdminPropertyForm() {
     setError('');
     setNewVideos((prev) => [...prev, ...files]);
   };
-
   const submit = async (e) => {
     e.preventDefault();
     setError('');
-
     if (words > MAX_WORDS) return setError(`Description is ${words} words. The limit is ${MAX_WORDS}.`);
     if (Number(form.price) < 0 || form.price === '') return setError('Please enter a valid price.');
     if (videoTotal > 0 && videoTotal < 2 && !window.confirm('You have uploaded fewer than 2 videos. Continue anyway?')) return;
-
     setBusy(true);
     try {
-      // 1. Upload new files directly to Vercel Blob, one by one
       const uploadedImages = [];
       for (let i = 0; i < newImages.length; i++) {
         setStatus(`Uploading photo ${i + 1} of ${newImages.length}...`);
@@ -102,8 +88,6 @@ export default function AdminPropertyForm() {
           )
         );
       }
-
-      // 2. Save the property with the final list of media URLs
       setStatus('Saving property...');
       const payload = {
         ...form,
@@ -121,7 +105,6 @@ export default function AdminPropertyForm() {
       setStatus('');
     }
   };
-
   return (
     <div className="admin">
       <header className="admin-bar">
@@ -130,15 +113,12 @@ export default function AdminPropertyForm() {
           <h3 className="admin-title">{editing ? 'Edit Property' : 'Add Property'}</h3>
         </div>
       </header>
-
       <form className="container admin-body form-card" onSubmit={submit}>
         {error && <div className="alert">{error}</div>}
-
         <div className="field">
           <label>Property Title *</label>
           <input value={form.title} onChange={set('title')} required maxLength={200} placeholder="e.g. DTCP Approved Residential Plot" />
         </div>
-
         <div className="row2">
           <div className="field">
             <label>Price (₹) *</label>
@@ -155,19 +135,16 @@ export default function AdminPropertyForm() {
             </select>
           </div>
         </div>
-
         <div className="field">
           <label>Location</label>
           <input value={form.location} onChange={set('location')} placeholder="e.g. Madurai, Tamil Nadu" />
         </div>
-
         <div className="field">
           <label>
             Description * <span className={`counter ${words > MAX_WORDS ? 'over' : ''}`}>{words} / {MAX_WORDS} words</span>
           </label>
           <textarea rows={10} value={form.description} onChange={set('description')} required placeholder="Describe the property in detail..." />
         </div>
-
         {/* Photos */}
         <div className="field">
           <label>Photos <span className="counter">{imageTotal} / {MAX_IMAGES}</span></label>
@@ -193,7 +170,6 @@ export default function AdminPropertyForm() {
             )}
           </div>
         </div>
-
         {/* Videos */}
         <div className="field">
           <label>Videos (2 to 3 recommended) <span className="counter">{videoTotal} / {MAX_VIDEOS}</span></label>
@@ -218,7 +194,6 @@ export default function AdminPropertyForm() {
             </label>
           )}
         </div>
-
         <div className="field sold-field">
           <label className="switch">
             <input type="checkbox" checked={form.soldOut} onChange={(e) => setForm({ ...form, soldOut: e.target.checked })} />
@@ -226,7 +201,6 @@ export default function AdminPropertyForm() {
           </label>
           <span>Mark as <b>Sold Out</b></span>
         </div>
-
         <div className="form-actions">
           <Link to="/admin" className="btn btn-ghost-dark">Cancel</Link>
           <button className="btn btn-gold" disabled={busy}>{busy ? status || 'Saving...' : editing ? 'Update Property' : 'Save Property'}</button>

@@ -3,30 +3,25 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Home as HomeIcon, Search, ShieldCheck, Handshake, Building2, Headset, ArrowRight } from 'lucide-react';
 import { api } from '../api';
 import PropertyCard from '../components/PropertyCard';
-
 const categories = [
   { type: 'Plot', title: 'Residential Plots', sub: 'Build Your Future' },
   { type: 'Villa', title: 'Modern Villas', sub: 'Live in Luxury' },
   { type: 'Apartment', title: 'Apartments', sub: 'Modern Living, Better Life' },
 ];
-
 const features = [
   { icon: ShieldCheck, text: 'Trusted & Transparent Deals' },
   { icon: Handshake, text: 'Expert Guidance' },
   { icon: Building2, text: 'Prime Locations Across Tamil Nadu' },
   { icon: Headset, text: 'Dedicated Support' },
 ];
-
 export default function Home() {
   const nav = useNavigate();
   const [props, setProps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState({ location: '', type: 'Any' });
-
   useEffect(() => {
     api.list().then(setProps).catch(() => {}).finally(() => setLoading(false));
   }, []);
-
   const submit = (e) => {
     e.preventDefault();
     const p = new URLSearchParams();
@@ -34,7 +29,6 @@ export default function Home() {
     if (search.type !== 'Any') p.set('type', search.type);
     nav(`/properties?${p.toString()}`);
   };
-
   return (
     <>
       <section className="hero">
@@ -47,7 +41,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <div className="container">
         <form className="search-bar" onSubmit={submit}>
           <label>
@@ -77,7 +70,6 @@ export default function Home() {
           </label>
           <button className="btn btn-gold" type="submit"><Search size={18} /> Search Properties</button>
         </form>
-
         <div className="category-grid">
           {categories.map((c) => (
             <Link key={c.type} to={`/properties?type=${c.type}`} className={`category cat-${c.type.toLowerCase()}`}>
@@ -91,19 +83,16 @@ export default function Home() {
             </Link>
           ))}
         </div>
-
         <div className="features">
           {features.map(({ icon: Icon, text }) => (
             <div key={text} className="feature"><Icon size={26} /> <span>{text}</span></div>
           ))}
         </div>
       </div>
-
       <section className="section">
         <div className="container">
           <h2 className="section-title">Featured <span>Listings</span></h2>
           <p className="section-sub">Hand-picked plots, villas and homes across Tamil Nadu</p>
-
           {loading ? (
             <p className="center muted">Loading properties...</p>
           ) : props.length === 0 ? (
@@ -113,7 +102,6 @@ export default function Home() {
               {props.slice(0, 9).map((p) => <PropertyCard key={p._id} property={p} />)}
             </div>
           )}
-
           {props.length > 9 && (
             <div className="center" style={{ marginTop: 32 }}>
               <Link to="/properties" className="btn btn-navy">View All Properties</Link>
@@ -121,7 +109,6 @@ export default function Home() {
           )}
         </div>
       </section>
-
       <section className="section about-teaser">
         <div className="container about-grid">
           <div>

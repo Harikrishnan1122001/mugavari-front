@@ -10,15 +10,12 @@ import Contact from './pages/Contact';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminPropertyForm from './pages/AdminPropertyForm';
-
 function Protected({ children }) {
   return localStorage.getItem('admin_token') ? children : <Navigate to="/admin/login" replace />;
 }
-
 export default function App() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
-
   return (
     <>
       {!isAdmin && <Navbar />}
@@ -28,7 +25,6 @@ export default function App() {
         <Route path="/properties/:id" element={<PropertyDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<Protected><AdminDashboard /></Protected>} />
         <Route path="/admin/new" element={<Protected><AdminPropertyForm /></Protected>} />

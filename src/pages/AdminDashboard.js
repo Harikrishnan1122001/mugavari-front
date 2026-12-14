@@ -2,25 +2,20 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Pencil, Trash2, LogOut, Home as HomeIcon } from 'lucide-react';
 import { api, media, inr } from '../api';
-
 export default function AdminDashboard() {
   const nav = useNavigate();
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
   const load = useCallback(() => {
     setLoading(true);
     api.list().then(setList).catch((e) => setError(e.message)).finally(() => setLoading(false));
   }, []);
-
   useEffect(load, [load]);
-
   const logout = () => {
     localStorage.removeItem('admin_token');
     nav('/admin/login');
   };
-
   const toggle = async (id) => {
     try {
       const updated = await api.toggleSold(id);
@@ -29,7 +24,6 @@ export default function AdminDashboard() {
       alert(e.message);
     }
   };
-
   const remove = async (p) => {
     if (!window.confirm(`Delete "${p.title}"? This cannot be undone.`)) return;
     try {
@@ -39,9 +33,7 @@ export default function AdminDashboard() {
       alert(e.message);
     }
   };
-
   const sold = list.filter((p) => p.soldOut).length;
-
   return (
     <div className="admin">
       <header className="admin-bar">
@@ -53,21 +45,17 @@ export default function AdminDashboard() {
           </div>
         </div>
       </header>
-
       <div className="container admin-body">
         <div className="admin-head">
           <h2>Properties</h2>
           <Link to="/admin/new" className="btn btn-gold"><Plus size={16} /> Add Property</Link>
         </div>
-
         <div className="stat-row">
           <div className="stat"><b>{list.length}</b><span>Total</span></div>
           <div className="stat"><b>{list.length - sold}</b><span>Available</span></div>
           <div className="stat"><b>{sold}</b><span>Sold Out</span></div>
         </div>
-
         {error && <div className="alert">{error}</div>}
-
         {loading ? (
           <p className="muted">Loading...</p>
         ) : list.length === 0 ? (

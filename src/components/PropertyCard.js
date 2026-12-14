@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { media, inr } from '../api';
-
 export default function PropertyCard({ property }) {
   const cover = property.images?.[0];
   return (

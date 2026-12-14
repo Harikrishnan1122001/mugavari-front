@@ -1,14 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Handshake, Building2, Headset } from 'lucide-react';
-
 const values = [
   { icon: ShieldCheck, title: 'Trusted & Transparent', text: 'Every property goes through document verification so you buy with confidence.' },
   { icon: Handshake, title: 'Expert Guidance', text: 'Our advisors walk with you from site visit to registration.' },
   { icon: Building2, title: 'Prime Locations', text: 'Carefully chosen plots, villas and apartments across Tamil Nadu.' },
   { icon: Headset, title: 'Dedicated Support', text: 'Friendly, responsive help before and after you buy.' },
 ];
-
 export default function About() {
   return (
     <>
@@ -18,7 +16,6 @@ export default function About() {
           <p>Plots, Villas and Homes – For a Better Tomorrow</p>
         </div>
       </section>
-
       <section className="section">
         <div className="container about-grid">
           <div>
@@ -41,7 +38,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
       <section className="section alt">
         <div className="container">
           <h2 className="section-title">Why <span>Choose Us</span></h2>
