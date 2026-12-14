@@ -1,4 +1,4 @@
-export const API = (process.env.REACT_APP_API_URL || 'https://mugavari-bf5a.vercel.app/').replace(/\/$/, '');
+export const API = (process.env.REACT_APP_API_URL || 'https://mugavari-bf5a.vercel.app').replace(/\/$/, '');
 
 // Media URLs are full Cloudinary URLs; keep a fallback for relative paths
 export const media = (url) => (url && url.startsWith('http') ? url : `${API}${url}`);
@@ -26,6 +26,31 @@ async function request(path, options = {}) {
 const MB = 1024 * 1024;
 const CHUNK = 20 * MB;
 
+// Resize and compress big photos in the browser before upload
+async function shrinkImage(file, maxSide = 1920, quality = 0.82) {
+  if (file.type === 'image/gif' || file.size < MB) return file; // under 1 MB: keep
+
+  try {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; // white behind transparent PNGs
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    img.close();
+
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', quality));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+  } catch {
+    return file; // browser can't read this format
+  }
+}
+
 // Send one request (whole file or one chunk) with progress
 function send(url, form, headers, onSent) {
   return new Promise((resolve, reject) => {
@@ -48,6 +73,7 @@ function send(url, form, headers, onSent) {
 // Our backend only signs the request (admin login required).
 export async function uploadMedia(file, onProgress) {
   const isVideo = file.type.startsWith('video/');
+  if (!isVideo) file = await shrinkImage(file);
   const limit = isVideo ? 100 : 10; // Cloudinary free plan limits (MB)
   if (file.size > limit * MB) throw new Error(`${file.name} is larger than ${limit} MB`);
 

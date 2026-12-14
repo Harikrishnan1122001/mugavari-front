@@ -1,13 +1,54 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { MapPin, Phone, ArrowLeft } from 'lucide-react';
+import { MapPin, Phone, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, media, inr } from '../api';
+
+const overlayStyle = {
+  position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(0,0,0,.92)',
+  display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '64px 12px',
+};
+const closeStyle = {
+  position: 'absolute', top: 14, right: 14, width: 42, height: 42, borderRadius: '50%',
+  border: 'none', background: '#fff', color: '#000', cursor: 'pointer',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+};
+const navStyle = {
+  position: 'absolute', top: '50%', transform: 'translateY(-50%)',
+  width: 46, height: 46, borderRadius: '50%',
+  border: 'none', background: '#fff', color: '#000', cursor: 'pointer',
+  display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 101,
+};
+const counterStyle = {
+  position: 'absolute', top: 24, left: '50%', transform: 'translateX(-50%)',
+  color: '#fff', fontSize: 14,
+};
 
 export default function PropertyDetail() {
   const { id } = useParams();
   const [p, setP] = useState(null);
   const [active, setActive] = useState(0);
   const [error, setError] = useState('');
+  const [zoom, setZoom] = useState(false); // full screen photo
+
+  const count = p ? p.images.length : 0;
+  const prev = () => setActive((i) => (i - 1 + count) % count);
+  const next = () => setActive((i) => (i + 1) % count);
+
+  // Esc closes, arrow keys move between photos, and the page stops scrolling behind the photo
+  useEffect(() => {
+    if (!zoom) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setZoom(false);
+      else if (count > 1 && e.key === 'ArrowLeft') setActive((i) => (i - 1 + count) % count);
+      else if (count > 1 && e.key === 'ArrowRight') setActive((i) => (i + 1) % count);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [zoom, count]);
 
   useEffect(() => {
     api.get(id).then((d) => { setP(d); setActive(0); }).catch((e) => setError(e.message));
@@ -25,7 +66,12 @@ export default function PropertyDetail() {
           <div>
             <div className="gallery-main">
               {p.images.length ? (
-                <img src={media(p.images[active])} alt={p.title} />
+                <img
+                  src={media(p.images[active])}
+                  alt={p.title}
+                  style={{ cursor: 'zoom-in' }}
+                  onClick={() => setZoom(true)}
+                />
               ) : (
                 <div className="no-img">No Image</div>
               )}
@@ -75,6 +121,43 @@ export default function PropertyDetail() {
           </div>
         )}
       </div>
+
+      {zoom && (
+        <div style={overlayStyle} onClick={() => setZoom(false)}>
+          <button type="button" style={closeStyle} onClick={() => setZoom(false)} aria-label="Close">
+            <X size={24} />
+          </button>
+
+          {count > 1 && (
+            <>
+              <span style={counterStyle}>{active + 1} / {count}</span>
+              <button
+                type="button"
+                style={{ ...navStyle, left: 14 }}
+                onClick={(e) => { e.stopPropagation(); prev(); }}
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={26} />
+              </button>
+              <button
+                type="button"
+                style={{ ...navStyle, right: 14 }}
+                onClick={(e) => { e.stopPropagation(); next(); }}
+                aria-label="Next photo"
+              >
+                <ChevronRight size={26} />
+              </button>
+            </>
+          )}
+
+          <img
+            src={media(p.images[active])}
+            alt={p.title}
+            style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </section>
   );
 }
