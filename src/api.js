@@ -14,6 +14,10 @@ async function request(path, options = {}) {
   }
   const res = await fetch(`${API}${path}`, { ...options, headers, body });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && token) {
+    localStorage.removeItem('admin_token');
+    window.location.assign('/admin/login');
+  }
   if (!res.ok) throw new Error(data.message || 'Request failed');
   return data;
 }
@@ -81,6 +85,10 @@ export async function uploadMedia(file, onProgress) {
   return result.secure_url;
 }
 export const api = {
+  sendLead: (data) => request('/api/leads', { method: 'POST', body: data }),
+  leads: () => request('/api/leads'),
+  updateLead: (id, data) => request(`/api/leads/${id}`, { method: 'PATCH', body: data }),
+  removeLead: (id) => request(`/api/leads/${id}`, { method: 'DELETE' }),
   login: (email, password) => request('/api/auth/login', { method: 'POST', body: { email, password } }),
   list: (params = {}) => {
     const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null)).toString();

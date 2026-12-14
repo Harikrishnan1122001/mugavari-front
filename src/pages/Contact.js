@@ -1,4 +1,5 @@
 import React from 'react';
+import EnquiryForm from '../components/EnquiryForm';
 import { Phone, Mail, MapPin } from 'lucide-react';
 export default function Contact() {
   return (
@@ -17,6 +18,7 @@ export default function Contact() {
             <p><MapPin size={18} /> Chennai, Tamil Nadu</p>
           </div>
           <a className="btn btn-gold" href="tel:+919876543210"><Phone size={16} /> Call Now</a>
+          <EnquiryForm />
         </div>
       </section>
     </>

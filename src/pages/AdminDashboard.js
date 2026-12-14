@@ -7,6 +7,12 @@ export default function AdminDashboard() {
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [q, setQ] = useState('');
+  const [show, setShow] = useState('all');
+  const [newLeads, setNewLeads] = useState(0);
+  useEffect(() => {
+    api.leads().then((l) => setNewLeads(l.filter((x) => x.status === 'New').length)).catch((e) => setError(e.message));
+  }, []);
   const load = useCallback(() => {
     setLoading(true);
     api.list().then(setList).catch((e) => setError(e.message)).finally(() => setLoading(false));
@@ -34,12 +40,17 @@ export default function AdminDashboard() {
     }
   };
   const sold = list.filter((p) => p.soldOut).length;
+  const value = list.filter((p) => !p.soldOut).reduce((sum, p) => sum + p.price, 0);
+  const rows = list.filter((p) =>
+    `${p.title} ${p.location} ${p.propertyType}`.toLowerCase().includes(q.toLowerCase()) &&
+    (show === 'all' || p.soldOut === (show === 'sold')));
   return (
     <div className="admin">
       <header className="admin-bar">
         <div className="container admin-bar-inner">
           <div className="logo light"><HomeIcon size={24} /> <span>YOUR <b>REALTY</b></span> <em>Admin</em></div>
           <div className="admin-actions">
+            <Link to="/admin/leads" className="btn btn-ghost">Enquiries</Link>
             <Link to="/" className="btn btn-ghost">View Site</Link>
             <button className="btn btn-ghost" onClick={logout}><LogOut size={16} /> Logout</button>
           </div>
@@ -54,8 +65,18 @@ export default function AdminDashboard() {
           <div className="stat"><b>{list.length}</b><span>Total</span></div>
           <div className="stat"><b>{list.length - sold}</b><span>Available</span></div>
           <div className="stat"><b>{sold}</b><span>Sold Out</span></div>
+          <div className="stat"><b>{inr(value)}</b><span>Available inventory value</span></div>
+          <Link to="/admin/leads" className="stat"><b>{newLeads}</b><span>New enquiries</span></Link>
         </div>
         {error && <div className="alert">{error}</div>}
+        <div className="toolbar">
+          <input placeholder="Search title, location or type" value={q} onChange={(e) => setQ(e.target.value)} />
+          <select value={show} onChange={(e) => setShow(e.target.value)}>
+            <option value="all">All properties</option>
+            <option value="available">Available</option>
+            <option value="sold">Sold out</option>
+          </select>
+        </div>
         {loading ? (
           <p className="muted">Loading...</p>
         ) : list.length === 0 ? (
@@ -74,7 +95,7 @@ export default function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {list.map((p) => (
+                {rows.map((p) => (
                   <tr key={p._id}>
                     <td>
                       <div className="row-prop">

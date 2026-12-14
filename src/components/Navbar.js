@@ -14,6 +14,7 @@ export default function Navbar() {
         <nav className={`nav-links ${open ? 'open' : ''}`}>
           <NavLink to="/" end onClick={close}>Home</NavLink>
           <NavLink to="/properties" onClick={close}>Properties</NavLink>
+          <NavLink to="/guide" onClick={close}>Buying Guide</NavLink>
           <NavLink to="/about" onClick={close}>About Us</NavLink>
           <NavLink to="/contact" onClick={close}>Contact</NavLink>
           <Link to="/contact" className="btn btn-gold nav-cta-mobile" onClick={close}>

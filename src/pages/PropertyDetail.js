@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { MapPin, Phone, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MapPin, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api, media, inr } from '../api';
+import EnquiryForm from '../components/EnquiryForm';
 const overlayStyle = {
   position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(0,0,0,.92)',
   display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '64px 12px',
@@ -90,7 +91,7 @@ export default function PropertyDetail() {
             {p.soldOut ? (
               <p className="sold-note">This property has been sold.</p>
             ) : (
-              <Link to="/contact" className="btn btn-gold"><Phone size={16} /> Enquire Now</Link>
+              <EnquiryForm key={p._id} property={p} />
             )}
           </div>
         </div>

@@ -13,6 +13,7 @@ export default function Footer() {
           <h4>Quick Links</h4>
           <Link to="/">Home</Link>
           <Link to="/properties">Properties</Link>
+          <Link to="/guide">Buying Guide</Link>
           <Link to="/about">About Us</Link>
           <Link to="/contact">Contact</Link>
         </div>
