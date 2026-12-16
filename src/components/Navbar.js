@@ -17,13 +17,17 @@ export default function Navbar() {
           <NavLink to="/properties" onClick={close}>Properties</NavLink>
           <NavLink to="/guide" onClick={close}>Buying Guide</NavLink>
           <NavLink to="/contact" onClick={close}>Contact</NavLink>
+          <Link to="/admin/login" className="btn btn-navy nav-cta-mobile" onClick={close}>Admin Login</Link>
           <Link to="/contact" className="btn btn-gold nav-cta-mobile" onClick={close}>
             <Phone size={16} /> Enquire Now
           </Link>
         </nav>
-        <Link to="/contact" className="btn btn-gold nav-cta">
-          <Phone size={16} /> Enquire Now
-        </Link>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <Link to="/admin/login" className="btn btn-navy nav-cta">Admin Login</Link>
+          <Link to="/contact" className="btn btn-gold nav-cta">
+            <Phone size={16} /> Enquire Now
+          </Link>
+        </div>
         <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
