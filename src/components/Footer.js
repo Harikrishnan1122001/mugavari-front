@@ -1,13 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { PHONE, TEL, WHATSAPP, ADDRESS, MAP } from '../contact';
+import { Phone, MessageCircle, MapPin } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <h3 className="footer-logo">YOUR <span>REALTY</span></h3>
-          <p>Plots, villas and homes across Tamil Nadu - for a better tomorrow.</p>
+          <h3 className="footer-logo">NAAM <span>MUGAVARI</span></h3>
+          <p>Your destination for buying, selling and renting properties.</p>
         </div>
         <div>
           <h4>Quick Links</h4>
@@ -19,13 +20,23 @@ export default function Footer() {
         </div>
         <div>
           <h4>Contact</h4>
-          <p><Phone size={14} /> +91 98765 43210</p>
-          <p><Mail size={14} /> info@yourrealty.com</p>
-          <p><MapPin size={14} /> Chennai, Tamil Nadu</p>
+          <p><Phone size={14} /> <a href={TEL}>{PHONE}</a></p>
+          <p><MessageCircle size={14} /> <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp us</a></p>
+          <p><MapPin size={14} style={{ flexShrink: 0 }} /> <a href={MAP} target="_blank" rel="noreferrer">{ADDRESS}</a></p>
         </div>
       </div>
+      <div className="container">
+        <iframe
+          className="footer-map"
+          title="Naam Mugavari location map"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </div>
       <div className="footer-bottom">
-        © {new Date().getFullYear()} Your Realty. All rights reserved. · <Link to="/admin/login">Admin</Link>
+        © {new Date().getFullYear()} Naam Mugavari. All rights reserved. · <Link to="/admin/login">Admin</Link>
       </div>
     </footer>
   );

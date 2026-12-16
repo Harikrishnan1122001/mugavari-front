@@ -51,7 +51,7 @@ export default function AdminDashboard() {
           <div className="logo light"><HomeIcon size={24} /> <span>YOUR <b>REALTY</b></span> <em>Admin</em></div>
           <div className="admin-actions">
             <Link to="/admin/leads" className="btn btn-ghost">Enquiries</Link>
-            <Link to="/" className="btn btn-ghost">View Site</Link>
+            <a href="/" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">View Site</a>
             <button className="btn btn-ghost" onClick={logout}><LogOut size={16} /> Logout</button>
           </div>
         </div>

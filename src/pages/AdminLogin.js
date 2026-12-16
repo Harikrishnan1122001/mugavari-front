@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { api } from '../api';
 export default function AdminLogin() {
@@ -7,6 +7,8 @@ export default function AdminLogin() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  // Already signed in: skip the form
+  if (localStorage.getItem('admin_token')) return <Navigate to="/admin" replace />;
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -26,7 +28,7 @@ export default function AdminLogin() {
       <form className="login-box" onSubmit={submit}>
         <div className="login-icon"><Lock size={26} /></div>
         <h2>Admin Login</h2>
-        <p className="muted">Your Realty property management</p>
+        <p className="muted">Naam Mugavari property management</p>
         {error && <div className="alert">{error}</div>}
         <input
           type="email"

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ImagePlus, Video, X } from 'lucide-react';
+import { CITIES } from '../components/LocationSlider';
 import { api, media, uploadMedia } from '../api';
 const MAX_WORDS = 1000;
 const MAX_IMAGES = 10;
@@ -137,7 +138,11 @@ export default function AdminPropertyForm() {
         </div>
         <div className="field">
           <label>Location</label>
-          <input value={form.location} onChange={set('location')} placeholder="e.g. Madurai, Tamil Nadu" />
+          <select value={form.location} onChange={set('location')}>
+            <option value="">Select location</option>
+            {form.location && !CITIES.includes(form.location) && <option>{form.location}</option>}
+            {CITIES.map((c) => <option key={c}>{c}</option>)}
+          </select>
         </div>
         <div className="field">
           <label>

@@ -6,16 +6,16 @@ export default function Navbar() {
   const close = () => setOpen(false);
   return (
     <header className="navbar">
-      <div className="container nav-inner">
+      <div className="container nav-inner" style={{ maxWidth: '100%', paddingLeft: 24, paddingRight: 24 }}>
         <Link to="/" className="logo" onClick={close}>
           <HomeIcon size={28} />
-          <span>YOUR <b>REALTY</b></span>
+          <span>NAAM <b>MUGAVARI</b></span>
         </Link>
         <nav className={`nav-links ${open ? 'open' : ''}`}>
           <NavLink to="/" end onClick={close}>Home</NavLink>
+          <NavLink to="/about" onClick={close}>About Us</NavLink>
           <NavLink to="/properties" onClick={close}>Properties</NavLink>
           <NavLink to="/guide" onClick={close}>Buying Guide</NavLink>
-          <NavLink to="/about" onClick={close}>About Us</NavLink>
           <NavLink to="/contact" onClick={close}>Contact</NavLink>
           <Link to="/contact" className="btn btn-gold nav-cta-mobile" onClick={close}>
             <Phone size={16} /> Enquire Now
