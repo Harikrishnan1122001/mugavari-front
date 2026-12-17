@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
-
 const STATUS = ['New', 'Contacted', 'Site Visit', 'Closed', 'Lost'];
 const date = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const today = () => new Date().toLocaleDateString('en-CA');
@@ -9,19 +8,15 @@ const wa = (p) => {
   const n = p.replace(/\D/g, '');
   return `https://wa.me/${n.length === 10 ? `91${n}` : n}`;
 };
-// Quote every cell and neutralise spreadsheet formulas typed by visitors
 const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
-
 export default function AdminLeads() {
   const [list, setList] = useState(null);
   const [error, setError] = useState('');
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('All');
-
   useEffect(() => {
     api.leads().then(setList).catch((e) => { setError(e.message); setList([]); });
   }, []);
-
   const save = async (id, data) => {
     try {
       const updated = await api.updateLead(id, data);
@@ -36,11 +31,9 @@ export default function AdminLeads() {
       setList((all) => all.filter((x) => x._id !== l._id));
     } catch (e) { setError(e.message); }
   };
-
   const rows = (list || []).filter((l) =>
     (status === 'All' || l.status === status) &&
     `${l.name} ${l.phone} ${l.property?.title || ''}`.toLowerCase().includes(q.toLowerCase()));
-
   const exportCsv = () => {
     const data = [['Date', 'Name', 'Phone', 'Property', 'Message', 'Status', 'Follow up', 'Note'],
       ...rows.map((l) => [date(l.createdAt), l.name, l.phone, l.property?.title, l.message, l.status, l.followUp, l.note])];
@@ -51,7 +44,6 @@ export default function AdminLeads() {
     a.click();
     URL.revokeObjectURL(a.href);
   };
-
   return (
     <div className="admin">
       <header className="admin-bar">

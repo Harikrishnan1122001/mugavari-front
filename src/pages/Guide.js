@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { inr } from '../api';
-
 const steps = [
   ['Set your budget', 'Include stamp duty, registration charges, legal fees and fencing or interiors, not only the price.'],
   ['Visit the site', 'Check road access, water, electricity, drainage and whether the land floods in the monsoon.'],
@@ -15,7 +14,6 @@ const faqs = [
   ['When should I check TNRERA?', 'For new layouts and apartment projects, search the project on the TNRERA website to see its registration and details.'],
   ['Can I get a home loan for a plot?', 'Many lenders offer plot loans for approved layouts. Terms differ, so compare offers before you book.'],
 ];
-
 const css = `
 .g-title { color: var(--navy); font-size: 24px; margin-bottom: 18px; }
 .g-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 48px; }
@@ -28,7 +26,6 @@ const css = `
 @media (max-width: 1000px) { .g-steps { grid-template-columns: repeat(2, 1fr); } .g-cols { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .g-steps { grid-template-columns: 1fr; } }
 `;
-
 export default function Guide() {
   const [c, setC] = useState({ amount: 2000000, rate: 9, years: 15 });
   const r = c.rate / 1200;

@@ -7,7 +7,6 @@ export default function AdminLogin() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  // Already signed in: skip the form
   if (localStorage.getItem('admin_token')) return <Navigate to="/admin" replace />;
   const submit = async (e) => {
     e.preventDefault();

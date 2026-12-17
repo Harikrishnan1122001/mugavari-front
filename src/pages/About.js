@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-
 const css = `
 .a-wide { padding: 48px 0; }
 .a-alt { background: var(--bg); }
@@ -18,7 +17,6 @@ const css = `
 .a-band p { max-width: 760px; }
 @media (max-width: 900px) { .a-split, .a-duo, .a-three { grid-template-columns: 1fr; } .a-band .container { flex-direction: column; align-items: flex-start; } }
 `;
-
 const sections = [
   ['Who We Are', 'A digital real-estate platform where users explore listings, compare options and connect with interested parties.',
     ['Property buyers and sellers', 'Homeowners and tenants', 'Real-estate agents', 'Builders and developers', 'Property investors']],
@@ -34,7 +32,6 @@ const sections = [
       'Submit property listings', 'Access property guides']],
   ['Our Commitment', 'We encourage clear and accurate advertisements. Listing information and verification status should be presented honestly. Please review property documents independently and seek professional advice before any transaction.', []],
 ];
-
 export default function About() {
   const [who, vision, mission, discover, why, commitment] = sections;
   const list = (items, extra = '') => <ul className={`a-grid ${extra}`}>{items.map((t) => <li key={t}>{t}</li>)}</ul>;

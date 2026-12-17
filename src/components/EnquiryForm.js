@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { api } from '../api';
 import { WHATSAPP } from '../contact';
-
 export default function EnquiryForm({ property }) {
   const blank = { name: '', phone: '', website: '', message: property ? `I am interested in "${property.title}".` : '' };
   const [f, setF] = useState(blank);

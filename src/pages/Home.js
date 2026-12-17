@@ -54,7 +54,6 @@ export default function Home() {
   useEffect(() => {
     api.list().then(setProps).catch(() => {}).finally(() => setLoading(false));
   }, []);
-
   const slide = (dir) => {
     const el = track.current;
     if (!el || !el.firstChild) return;
@@ -62,14 +61,11 @@ export default function Home() {
     if (dir > 0 && end) el.scrollTo({ left: 0, behavior: 'smooth' });
     else el.scrollBy({ left: dir * (el.firstChild.offsetWidth + 20), behavior: 'smooth' });
   };
-  // Auto-slide; pauses while the visitor is using it
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const id = setInterval(() => !paused.current && slide(1), 3500);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   const submit = (e) => {
     e.preventDefault();
     const p = new URLSearchParams();
@@ -79,7 +75,6 @@ export default function Home() {
   };
   const options = cities.map((c) => <option key={c}>{c}</option>);
   const hold = (v) => () => { paused.current = v; };
-
   return (
     <>
       <style>{css}</style>
@@ -127,7 +122,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-
       <section className="h-sec">
         <div className="container">
           <div className="h-head">
@@ -145,7 +139,6 @@ export default function Home() {
           <Link to="/properties" className="btn btn-navy">View All Properties</Link>
         </div>
       </section>
-
       <section className="h-sec h-alt center">
         <div className="container">
           <h2 className="h-title">Popular Locations</h2>
@@ -154,14 +147,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="h-band">
         <div className="container">
           <div><h2>Have a Property to Sell or Rent?</h2><p>Easy listing with photographs, location, pricing and enquiries.</p></div>
           <Link to="/contact" className="btn btn-gold">Post Your Property – FREE</Link>
         </div>
       </section>
-
       <section className="h-sec h-alt">
         <div className="container h-two">
           <div>
@@ -174,7 +165,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="h-sec">
         <div className="container center">
           <div>

@@ -2,7 +2,6 @@ import React from 'react';
 import EnquiryForm from '../components/EnquiryForm';
 import { PHONE, TEL, WHATSAPP, ADDRESS, MAP } from '../contact';
 import { Phone, MapPin, MessageCircle } from 'lucide-react';
-
 const css = `
 .c-wrap { background: var(--bg); padding: 48px 0; }
 .c-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: stretch; }
@@ -19,7 +18,6 @@ const css = `
 .c-form .enquiry { max-width: none; margin: 0; }
 @media (max-width: 800px) { .c-grid { grid-template-columns: 1fr; } .c-wrap { padding: 28px 0; } .c-info, .c-form { padding: 22px; } }
 `;
-
 export default function Contact() {
   return (
     <>

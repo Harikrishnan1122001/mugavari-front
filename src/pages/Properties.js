@@ -12,7 +12,6 @@ const css = `
 .p-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .p-grid > * { width: 360px; max-width: 100%; }
 `;
-
 export default function Properties() {
   const [params, setParams] = useSearchParams();
   const [list, setList] = useState([]);

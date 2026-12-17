@@ -5,7 +5,6 @@ import App from './App';
 import './styles.css';
 import './responsive.css';
 import './layout.css';
-
 ReactDOM.createRoot(document.getElementById('root')).render(
   <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
     <App />
