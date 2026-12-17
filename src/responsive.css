@@ -1,16 +1,11 @@
-/* Loaded after styles.css so these rules win */
 body { overflow-x: hidden; }
 h1, h2, h3, p, .lead, .card-body { overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
 .container.narrow { max-width: 800px; }
-
-/* Admin, all screens */
 .admin-bar { position: sticky; top: 0; z-index: 40; background: var(--navy-dark); border-bottom: 3px solid var(--gold); }
 .admin-bar-inner { height: auto; min-height: 66px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
 .admin-actions { flex-wrap: wrap; }
 .admin .stat { border: 1px solid #e2e7f0; border-top: 4px solid var(--gold); box-shadow: none; }
-
-/* Laptop */
 @media (min-width: 901px) {
   .detail-info { position: sticky; top: 96px; align-self: start; }
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; max-width: 900px; }
@@ -21,8 +16,6 @@ h1, h2, h3, p, .lead, .card-body { overflow-wrap: anywhere; }
   .nav-cta { display: none; }
   .nav-links { gap: 22px; }
 }
-
-/* Tablet and phone */
 @media (max-width: 900px) {
   .section { padding: 44px 0; }
   .page-top { padding-top: 24px; }
@@ -31,8 +24,6 @@ h1, h2, h3, p, .lead, .card-body { overflow-wrap: anywhere; }
   .enquiry { max-width: none; }
   input, select, textarea { font-size: 16px !important; } /* stops iPhone zoom */
 }
-
-/* Phone */
 @media (max-width: 700px) {
   .container { padding-left: 16px; padding-right: 16px; }
   .logo { font-size: 19px; }
@@ -46,7 +37,6 @@ h1, h2, h3, p, .lead, .card-body { overflow-wrap: anywhere; }
   .gallery-main { height: 260px; }
   .thumbs img { width: 72px; height: 54px; flex-shrink: 0; }
   .detail-info h1 { font-size: 24px; }
-
   .admin-actions { width: 100%; }
   .admin-actions .btn { flex: 1; padding: 9px 8px; font-size: 13px; }
   .admin-head .btn { width: 100%; }
@@ -58,8 +48,6 @@ h1, h2, h3, p, .lead, .card-body { overflow-wrap: anywhere; }
   .form-card { width: calc(100% - 20px); margin-top: 12px; }
   .form-actions { flex-direction: column-reverse; }
   .form-actions .btn { width: 100%; white-space: normal; }
-
-  /* Property table becomes cards */
   .table-wrap { background: none; box-shadow: none; }
   .table { min-width: 0; display: block; }
   .table thead { display: none; }
