@@ -1,4 +1,3 @@
-// Language switcher: English / தமிழ் / हिन्दी. Each row is: English|Tamil|Hindi
 const ROWS = `
 Home|முகப்பு|होम
 About Us|எங்களைப் பற்றி|हमारे बारे में
@@ -201,8 +200,6 @@ ROWS.trim().split('\n').forEach((row) => {
 let lang = 'en';
 try { lang = localStorage.getItem('lang') || 'en'; } catch (e) { /* storage blocked */ }
 const seen = new WeakMap();
-
-// titles and descriptions that the admin typed in Tamil and Hindi
 const typed = {};
 export function learn(data) {
   [].concat(data).forEach((p) => {
@@ -212,54 +209,44 @@ export function learn(data) {
   });
   return data;
 }
-
-// places typed in the admin panel may be in any letter case, such as "madurai" or "Vilangudi, MADURAI"
 const CITIES = ['Chennai', 'Madurai', 'Salem', 'Coimbatore', 'Tiruchirappalli', 'Trichy', 'Dindigul', 'Tirunelveli', 'Erode',
   'Thanjavur', 'Vellore', 'Tiruppur', 'Theni', 'Karur', 'Namakkal', 'Hosur', 'Nagercoil', 'Virudhunagar'];
 function city(part) {
   const name = CITIES.find((c) => c.toLowerCase() === part.trim().toLowerCase());
   return name && lang !== 'en' ? part.replace(part.trim(), dict[name][lang]) : part;
 }
-
 function convert(node, key, value, write) {
   const rec = seen.get(node) || {};
   const old = rec[key];
   const source = old && old.shown === value ? old.source : value;
   const text = source.trim();
   const found = (dict[text] || typed[text] || {})[lang];
-  // full addresses (with numbers) are left as written
   const place = /\d/.test(source) ? source : source.split(',').map(city).join(',');
   const shown = found ? source.replace(text, found) : place;
   rec[key] = { source, shown };
   seen.set(node, rec);
   if (shown !== value) write(shown);
 }
-
-// the ready-filled enquiry message, changed only while the visitor has not edited it
 const messages = {
   en: (n) => `I am interested in "${n}".`,
   ta: (n) => `"${n}" சொத்தை வாங்க எனக்கு விருப்பம் உள்ளது.`,
   hi: (n) => `मुझे "${n}" में रुचि है।`,
 };
 const patterns = [/^I am interested in "(.*)"\.$/, /^"(.*)" சொத்தை வாங்க எனக்கு விருப்பம் உள்ளது\.$/, /^मुझे "(.*)" में रुचि है।$/];
-
 function fillMessage(box) {
   const match = patterns.map((p) => box.value.match(p)).find(Boolean);
   if (!match) return;
   const text = messages[lang](match[1]);
   if (box.value === text) return;
-  // set it the way typing would, so React sends the same text to WhatsApp
   Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(box, text);
   box.dispatchEvent(new Event('input', { bubbles: true }));
 }
-
 function walk(node) {
   if (node.nodeType === 3) {
     convert(node, 'text', node.nodeValue, (v) => { node.nodeValue = v; });
     return;
   }
   if (node.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(node.tagName) || node.id === 'lang-switch') return;
-  // keep the English value of options, so search and filters still work
   if (node.tagName === 'OPTION' && !node.hasAttribute('value')) node.setAttribute('value', node.textContent);
   ['placeholder', 'aria-label'].forEach((a) => {
     if (node.hasAttribute(a)) convert(node, a, node.getAttribute(a), (v) => node.setAttribute(a, v));
@@ -267,7 +254,6 @@ function walk(node) {
   if (node.tagName === 'TEXTAREA') fillMessage(node);
   else node.childNodes.forEach(walk);
 }
-
 const select = document.createElement('select');
 select.id = 'lang-switch';
 select.setAttribute('aria-label', 'Language');
@@ -282,15 +268,12 @@ select.onchange = () => {
 };
 document.documentElement.lang = lang;
 document.body.appendChild(select);
-// leave room in the top bar so the button does not cover the menu
 const room = document.createElement('style');
 room.textContent = '.navbar .nav-inner { padding-right: 136px !important; }';
 document.head.appendChild(room);
 new MutationObserver((list) => list.forEach((m) => (m.type === 'childList' ? m.addedNodes.forEach(walk) : walk(m.target))))
   .observe(document.body, { subtree: true, childList: true, characterData: true });
 walk(document.body);
-
-// on small screens the button sits inside the slide menu, otherwise in the top bar
 const barStyle = select.style.cssText;
 const menuStyle = barStyle + ';position:static;width:100%;height:46px;flex-shrink:0;margin-bottom:10px';
 let inMenu = false;
@@ -309,8 +292,6 @@ function place() {
 new MutationObserver(place).observe(document.body, { subtree: true, childList: true });
 window.addEventListener('resize', place);
 place();
-
-// Tamil and Hindi words are longer and taller than English, so adjust small screens
 const fit = document.createElement('style');
 fit.textContent = `@media (max-width: 900px) {
   html:not([lang="en"]) body { overflow-wrap: break-word; }
