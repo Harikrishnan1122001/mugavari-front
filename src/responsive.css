@@ -26,7 +26,8 @@ h1, h2, h3, p, .lead, .card-body { overflow-wrap: anywhere; }
 }
 @media (max-width: 700px) {
   .container { padding-left: 16px; padding-right: 16px; }
-  .logo { font-size: 19px; }
+  .logo img { height: 58px; }
+  .logo.light img { height: 40px; }
   .hero-btns .btn { width: 100%; }
   .grid, .video-grid { grid-template-columns: 1fr; }
   .category { height: 170px; }
