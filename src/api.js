@@ -100,8 +100,6 @@
 //   toggleSold: (id) => request(`/api/properties/${id}/sold`, { method: 'PATCH' }),
 //   remove: (id) => request(`/api/properties/${id}`, { method: 'DELETE' }),
 // };
-
-
 import { learn } from './i18n';
 export const API = (process.env.REACT_APP_API_URL || 'https://mugavari-bf5a.vercel.app').replace(/\/$/, '');
 export const media = (url) => (url && url.startsWith('http') ? url : `${API}${url}`);

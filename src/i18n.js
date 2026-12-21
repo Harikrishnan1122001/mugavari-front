@@ -202,6 +202,17 @@ let lang = 'en';
 try { lang = localStorage.getItem('lang') || 'en'; } catch (e) { /* storage blocked */ }
 const seen = new WeakMap();
 
+// titles and descriptions that the admin typed in Tamil and Hindi
+const typed = {};
+export function learn(data) {
+  [].concat(data).forEach((p) => {
+    ['title', 'description'].forEach((k) => {
+      if (p && p[k]) typed[p[k].trim()] = { ta: p[`${k}Ta`], hi: p[`${k}Hi`] };
+    });
+  });
+  return data;
+}
+
 // places typed in the admin panel may be in any letter case, such as "madurai" or "Vilangudi, MADURAI"
 const CITIES = ['Chennai', 'Madurai', 'Salem', 'Coimbatore', 'Tiruchirappalli', 'Trichy', 'Dindigul', 'Tirunelveli', 'Erode',
   'Thanjavur', 'Vellore', 'Tiruppur', 'Theni', 'Karur', 'Namakkal', 'Hosur', 'Nagercoil', 'Virudhunagar'];
@@ -215,7 +226,7 @@ function convert(node, key, value, write) {
   const old = rec[key];
   const source = old && old.shown === value ? old.source : value;
   const text = source.trim();
-  const found = dict[text] && dict[text][lang];
+  const found = (dict[text] || typed[text] || {})[lang];
   // full addresses (with numbers) are left as written
   const place = /\d/.test(source) ? source : source.split(',').map(city).join(',');
   const shown = found ? source.replace(text, found) : place;
