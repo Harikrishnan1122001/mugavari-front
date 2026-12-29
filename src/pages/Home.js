@@ -210,7 +210,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Home as HomeIcon, Search, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api } from '../api';
 import PropertyCard from '../components/PropertyCard';
-
 const cities = ['Chennai', 'Madurai', 'Salem', 'Coimbatore', 'Tiruchirappalli', 'Dindigul', 'Tirunelveli', 'Erode'];
 const categories = [
   { type: 'Plot', title: 'Residential Plots', sub: 'Build Your Future' },
@@ -237,7 +236,6 @@ const faqs = [
 ];
 const banners = ['photo-1613490493576-7fde63acd811', 'photo-1600585154340-be6161a56a0c', 'photo-1486406146926-c627a92ad1ab']
   .map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&q=80`);
-
 const css = `
 .hero.h-hero { position: relative; overflow: hidden; background: var(--navy); }
 .h-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s; }
@@ -282,7 +280,6 @@ const css = `
   .h-cities .btn { font-size: 12.5px; padding: 11px 6px; }
 }
 `;
-
 export default function Home() {
   const nav = useNavigate();
   const track = useRef(null);
@@ -290,11 +287,9 @@ export default function Home() {
   const [props, setProps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState({ location: '', type: 'Any' });
-
   useEffect(() => {
     api.list().then(setProps).catch(() => {}).finally(() => setLoading(false));
   }, []);
-
   const slide = (dir) => {
     const el = track.current;
     if (!el || !el.firstChild) return;
@@ -302,20 +297,17 @@ export default function Home() {
     if (dir > 0 && end) el.scrollTo({ left: 0, behavior: 'smooth' });
     else el.scrollBy({ left: dir * (el.firstChild.offsetWidth + 20), behavior: 'smooth' });
   };
-
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const id = setInterval(() => !paused.current && slide(1), 3500);
     return () => clearInterval(id);
   }, []);
-
   const [banner, setBanner] = useState(0);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const id = setTimeout(() => setBanner((i) => (i + 1) % banners.length), 4000);
     return () => clearTimeout(id);
   }, [banner]);
-
   const submit = (e) => {
     e.preventDefault();
     const p = new URLSearchParams();
@@ -323,10 +315,8 @@ export default function Home() {
     if (search.type !== 'Any') p.set('type', search.type);
     nav(`/properties?${p.toString()}`);
   };
-
   const options = cities.map((c) => <option key={c}>{c}</option>);
   const hold = (v) => () => { paused.current = v; };
-
   return (
     <>
       <style>{css}</style>
